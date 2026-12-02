@@ -1,12 +1,8 @@
 (() => {
   const COLORS = ["#8b5cf6", "#ff4fa3", "#22c1f0", "#ff8a3d", "#35e08a", "#f5b700"];
   const LEVELS = [[0, "Beginner"], [3, "Explorer"], [8, "Word Wizard"], [15, "Super Speaker"], [25, "English Champion"]];
-  // The stars of the channel. `face` is a video whose thumbnail shows them clearly.
-  const FRIENDS = [
-    { key: "alfie", name: "Alfie", emoji: "🐶", color: "#ff8a3d", face: "XXanXtQTw98", origin: "50% 40%", re: /alfie/i },
-    { key: "fox", name: "Fox", emoji: "🦊", color: "#22c1f0", face: "0XfKeO0Ci-4", origin: "50% 38%", re: /fox/i },
-    { key: "cat", name: "Cat", emoji: "🐱", color: "#ff4fa3", face: "7lc2Is4hVSY", origin: "50% 40%", re: /\bcat\b/i },
-  ];
+  // The friends come from data/videos.json (maintained by scripts/update.mjs).
+  let FRIENDS = [];
   const TOPICS = [
     { key: "songs", label: "🎵 Songs", re: /sing|song/i },
     { key: "letters", label: "🔤 Letters", re: /letter|alphabet/i },
@@ -42,7 +38,7 @@
   }
 
   // ---------- helpers ----------
-  const who = (v) => (FRIENDS.find((f) => f.re.test(v.title)) || FRIENDS[0]).key; // default: Alfie
+  const who = (v) => (FRIENDS.some((f) => f.key === v.character) ? v.character : (FRIENDS[0] || {}).key); // unclear -> first friend (Alfie)
   const isNew = (v) => Date.now() - new Date(v.published).getTime() < 7 * 864e5;
 
   function renderStats() {
@@ -269,6 +265,7 @@
     .then((r) => r.json())
     .then((d) => {
       videos = d.videos || [];
+      FRIENDS = d.characters || [];
       if (d.channel && d.channel.url) $("channelLink").href = d.channel.url;
       if (videos[0]) $("updated").textContent = "latest: " + new Date(videos[0].published).toLocaleDateString();
       buildHero();

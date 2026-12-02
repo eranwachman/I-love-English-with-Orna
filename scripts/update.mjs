@@ -12,6 +12,55 @@ const decode = (s) =>
    .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const pick = (xml, re) => (xml.match(re) || [])[1] || "";
 
+const CHARS_FILE = new URL("../data/characters.json", import.meta.url);
+
+// Animals that can become a new "friend". A new friend is only created when the
+// animal is clearly the subject of the title ("The little mouse", "Rabbit sings ...").
+// If it is not clear, the video goes to the default character (Alfie).
+const ANIMALS = [
+  ["Mouse", "🐭", "mouse|mice"], ["Rabbit", "🐰", "rabbit|bunny"], ["Bear", "🐻", "bear"], ["Duck", "🦆", "duck|duckling"],
+  ["Frog", "🐸", "frog"], ["Bird", "🐦", "bird"], ["Lion", "🦁", "lion"], ["Elephant", "🐘", "elephant"],
+  ["Monkey", "🐵", "monkey"], ["Pig", "🐷", "pig|piglet"], ["Cow", "🐮", "cow"], ["Horse", "🐴", "horse|pony"],
+  ["Sheep", "🐑", "sheep|lamb"], ["Turtle", "🐢", "turtle"], ["Tiger", "🐯", "tiger"], ["Giraffe", "🦒", "giraffe"],
+  ["Panda", "🐼", "panda"], ["Owl", "🦉", "owl"], ["Fish", "🐟", "fish"], ["Penguin", "🐧", "penguin"],
+  ["Snake", "🐍", "snake"], ["Butterfly", "🦋", "butterfly"], ["Bee", "🐝", "bee"], ["Chicken", "🐔", "chicken|hen"],
+  ["Goat", "🐐", "goat"], ["Wolf", "🐺", "wolf"], ["Squirrel", "🐿️", "squirrel"], ["Hedgehog", "🦔", "hedgehog"],
+  ["Dolphin", "🐬", "dolphin"], ["Zebra", "🦓", "zebra"], ["Kangaroo", "🦘", "kangaroo"], ["Koala", "🐨", "koala"],
+  ["Dragon", "🐲", "dragon"], ["Unicorn", "🦄", "unicorn"], ["Robot", "🤖", "robot"],
+];
+const PALETTE = ["#35e08a", "#f5b700", "#8b5cf6", "#ff6b6b", "#2dd4bf", "#a3e635", "#fb7185"];
+const SUBJECT = (w) => new RegExp(
+  "^(?:(?:the|a|little|baby|tiny|big|small)\\s+)*(?:" + w + ")\\b|\\b(?:" + w + ")\\s+(?:is|sings|can|says|and|likes|loves|wants|goes|plays|has|wakes)\\b", "i");
+
+let reg = { default: "alfie", characters: [], overrides: {} };
+try { reg = JSON.parse(await readFile(CHARS_FILE, "utf8")); } catch {}
+
+function classify(v) {
+  if (reg.overrides?.[v.id]) return reg.overrides[v.id];
+  // earliest mention among known characters wins
+  let best = null;
+  for (const c of reg.characters) {
+    const m = new RegExp(c.match, "i").exec(v.title);
+    if (m && (!best || m.index < best.index)) best = { key: c.key, index: m.index };
+  }
+  if (best) return best.key;
+  // new character? only if an animal is clearly the subject of the title
+  for (const [name, emoji, words] of ANIMALS) {
+    if (SUBJECT(words).test(v.title)) {
+      const key = name.toLowerCase();
+      if (!reg.characters.some((c) => c.key === key)) {
+        reg.characters.push({
+          key, name, emoji, color: PALETTE[reg.characters.length % PALETTE.length],
+          face: v.id, origin: "50% 42%", match: "\\b(?:" + words + ")\\b",
+        });
+        console.log("New character: " + name + " (from \"" + v.title + "\")");
+      }
+      return key;
+    }
+  }
+  return reg.default || "alfie";
+}
+
 const res = await fetch(FEED, { headers: { "User-Agent": "Mozilla/5.0" } });
 if (!res.ok) throw new Error(`Feed request failed: ${res.status}`);
 const xml = await res.text();
@@ -30,7 +79,9 @@ const byId = new Map(existing.videos.map((v) => [v.id, v]));
 for (const v of fresh) if (v.id) byId.set(v.id, { ...byId.get(v.id), ...v });
 
 const videos = [...byId.values()].sort((a, b) => b.published.localeCompare(a.published));
+for (const v of [...videos].reverse()) v.character = classify(v); // oldest first so a new friend's picture comes from their first video
 const next = {
+  characters: reg.characters.map(({ match, ...c }) => c),
   channel: {
     id: CHANNEL_ID,
     name: pick(xml, /<author>\s*<name>([^<]+)/) || existing.channel.name || "Alfie For Kids",
@@ -38,6 +89,9 @@ const next = {
   },
   videos,
 };
+
+// Save the character registry (new friends found above are added to it).
+await writeFile(CHARS_FILE, JSON.stringify(reg, null, 2) + "\n");
 
 // Only rewrite when something changed, so the workflow doesn't make empty commits.
 const before = JSON.stringify(existing);

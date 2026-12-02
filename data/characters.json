@@ -1,0 +1,45 @@
+{
+  "_help": "The friends shown in 'Meet the friends'. scripts/update.mjs adds a new entry automatically when a video title clearly features a new animal (e.g. 'The little mouse'). You can edit name, emoji, color, face (a video id whose thumbnail shows the character) and origin (where the face is, as 'x% y%') by hand. 'match' is a case-insensitive regex tested against titles. 'overrides' forces a video id into a character. Anything unclear goes to the default character.",
+  "default": "alfie",
+  "characters": [
+    {
+      "key": "alfie",
+      "name": "Alfie",
+      "emoji": "🐶",
+      "color": "#ff8a3d",
+      "face": "XXanXtQTw98",
+      "origin": "50% 40%",
+      "match": "alfie|\\bdog\\b|puppy"
+    },
+    {
+      "key": "fox",
+      "name": "Fox",
+      "emoji": "🦊",
+      "color": "#22c1f0",
+      "face": "0XfKeO0Ci-4",
+      "origin": "50% 38%",
+      "match": "\\bfox\\b"
+    },
+    {
+      "key": "cat",
+      "name": "Cat",
+      "emoji": "🐱",
+      "color": "#ff4fa3",
+      "face": "7lc2Is4hVSY",
+      "origin": "50% 40%",
+      "match": "\\bcat\\b|\\bkitten\\b"
+    },
+    {
+      "key": "mouse",
+      "name": "Mouse",
+      "emoji": "🐭",
+      "color": "#ff6b6b",
+      "face": "cesg-YIpFcA",
+      "origin": "50% 42%",
+      "match": "\\b(?:mouse|mice)\\b"
+    }
+  ],
+  "overrides": {
+    "7lc2Is4hVSY": "cat"
+  }
+}
