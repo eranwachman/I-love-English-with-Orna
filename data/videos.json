@@ -1,4 +1,5 @@
 {
+  "default": "general",
   "characters": [
     {
       "key": "alfie",
@@ -31,6 +32,14 @@
       "color": "#ff6b6b",
       "face": "cesg-YIpFcA",
       "origin": "50% 42%"
+    },
+    {
+      "key": "general",
+      "name": "General",
+      "emoji": "🌈",
+      "color": "#35e08a",
+      "face": null,
+      "origin": "50% 40%"
     }
   ],
   "channel": {
@@ -44,14 +53,14 @@
       "title": "Anita",
       "published": "2026-12-02T15:34:45+00:00",
       "description": "Once there was a girl whose name was Anita",
-      "character": "alfie"
+      "character": "general"
     },
     {
       "id": "3PbpIE3xmAM",
       "title": "I don't like soap",
       "published": "2026-12-02T14:24:36+00:00",
       "description": "When mother says to Hope: \"Go wash your hands with soap...\"\n\n\nThe Long O sound:   oa , o_p.   \n\nVocabulary: soap, wash your hands, take a bath, month. I don't like...",
-      "character": "alfie"
+      "character": "general"
     },
     {
       "id": "cesg-YIpFcA",
@@ -72,14 +81,14 @@
       "title": "Good Morning Snow and Clouds.",
       "published": "2026-11-18T18:07:21+00:00",
       "description": "Good Morning snow and clouds.\nGood Morning skies,\nAnd good morning butterflies.\nGood Morning snow and clouds.\nGood Morning skies,\nAnd good morning butterflies.\nGood Morning Mr Blue Bird,\nPlease come and stand on my hand.",
-      "character": "alfie"
+      "character": "general"
     },
     {
       "id": "xmpuUlCuxAE",
       "title": "Good Morning. How are you today?",
       "published": "2026-11-18T15:10:03+00:00",
       "description": "",
-      "character": "alfie"
+      "character": "general"
     },
     {
       "id": "0XfKeO0Ci-4",
@@ -93,7 +102,7 @@
       "title": "Good Morning butterflies.",
       "published": "2026-11-14T17:04:17+00:00",
       "description": "Good morning kids, \nGood morning trees, \nGood morning branches,\nGood morning leaves.\nLet's say hello.\nGood morning sunshine.\nGood morning skies.\nGood morning butterflies.",
-      "character": "alfie"
+      "character": "general"
     },
     {
       "id": "A9EA7PZAZmI",

@@ -1,6 +1,6 @@
 {
-  "_help": "The friends shown in 'Meet the friends'. scripts/update.mjs adds a new entry automatically when a video title clearly features a new animal (e.g. 'The little mouse'). You can edit name, emoji, color, face (a video id whose thumbnail shows the character) and origin (where the face is, as 'x% y%') by hand. 'match' is a case-insensitive regex tested against titles. 'overrides' forces a video id into a character. Anything unclear goes to the default character.",
-  "default": "alfie",
+  "_help": "The friends shown in 'Meet the friends'. scripts/update.mjs adds a new entry automatically when a video title clearly features a new animal (e.g. 'The little mouse'). You can edit name, emoji, color, face (a video id whose thumbnail shows the character) and origin (where the face is, as 'x% y%') by hand. 'match' is a case-insensitive regex tested against titles. 'overrides' forces a video id into a character. Anything unclear goes to the default character (General). Set \"face\" to null to show the emoji instead of a picture.",
+  "default": "general",
   "characters": [
     {
       "key": "alfie",
@@ -37,9 +37,26 @@
       "face": "cesg-YIpFcA",
       "origin": "50% 42%",
       "match": "\\b(?:mouse|mice)\\b"
+    },
+    {
+      "key": "general",
+      "name": "General",
+      "emoji": "🌈",
+      "color": "#35e08a",
+      "face": null,
+      "origin": "50% 40%",
+      "match": "(?!)"
     }
   ],
   "overrides": {
-    "7lc2Is4hVSY": "cat"
+    "7lc2Is4hVSY": "cat",
+    "RH1rWuVeOpU": "general",
+    "3PbpIE3xmAM": "general",
+    "ktEnhMlc-kk": "general",
+    "xmpuUlCuxAE": "general",
+    "uH1sBRmwJJs": "general",
+    "A9EA7PZAZmI": "alfie",
+    "8c6CW4iSFT8": "alfie",
+    "pVW_qU6f1HI": "alfie"
   }
 }

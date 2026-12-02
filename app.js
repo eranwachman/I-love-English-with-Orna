@@ -3,6 +3,7 @@
   const LEVELS = [[0, "Beginner"], [3, "Explorer"], [8, "Word Wizard"], [15, "Super Speaker"], [25, "English Champion"]];
   // The friends come from data/videos.json (maintained by scripts/update.mjs).
   let FRIENDS = [];
+  let DEFAULT_FRIEND = "";
   const TOPICS = [
     { key: "songs", label: "🎵 Songs", re: /sing|song/i },
     { key: "letters", label: "🔤 Letters", re: /letter|alphabet/i },
@@ -38,7 +39,7 @@
   }
 
   // ---------- helpers ----------
-  const who = (v) => (FRIENDS.some((f) => f.key === v.character) ? v.character : (FRIENDS[0] || {}).key); // unclear -> first friend (Alfie)
+  const who = (v) => (FRIENDS.some((f) => f.key === v.character) ? v.character : DEFAULT_FRIEND); // unclear -> default friend (General)
   const isNew = (v) => Date.now() - new Date(v.published).getTime() < 7 * 864e5;
 
   function renderStats() {
@@ -266,6 +267,7 @@
     .then((d) => {
       videos = d.videos || [];
       FRIENDS = d.characters || [];
+      DEFAULT_FRIEND = d.default || (FRIENDS[0] || {}).key;
       if (d.channel && d.channel.url) $("channelLink").href = d.channel.url;
       if (videos[0]) $("updated").textContent = "latest: " + new Date(videos[0].published).toLocaleDateString();
       buildHero();

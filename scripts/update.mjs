@@ -32,7 +32,7 @@ const PALETTE = ["#35e08a", "#f5b700", "#8b5cf6", "#ff6b6b", "#2dd4bf", "#a3e635
 const SUBJECT = (w) => new RegExp(
   "^(?:(?:the|a|little|baby|tiny|big|small)\\s+)*(?:" + w + ")\\b|\\b(?:" + w + ")\\s+(?:is|sings|can|says|and|likes|loves|wants|goes|plays|has|wakes)\\b", "i");
 
-let reg = { default: "alfie", characters: [], overrides: {} };
+let reg = { default: "general", characters: [], overrides: {} };
 try { reg = JSON.parse(await readFile(CHARS_FILE, "utf8")); } catch {}
 
 function classify(v) {
@@ -53,12 +53,13 @@ function classify(v) {
           key, name, emoji, color: PALETTE[reg.characters.length % PALETTE.length],
           face: v.id, origin: "50% 42%", match: "\\b(?:" + words + ")\\b",
         });
+        reg.characters.sort((a, b) => (a.key === reg.default) - (b.key === reg.default)); // keep General last
         console.log("New character: " + name + " (from \"" + v.title + "\")");
       }
       return key;
     }
   }
-  return reg.default || "alfie";
+  return reg.default || "general";
 }
 
 const res = await fetch(FEED, { headers: { "User-Agent": "Mozilla/5.0" } });
@@ -81,6 +82,7 @@ for (const v of fresh) if (v.id) byId.set(v.id, { ...byId.get(v.id), ...v });
 const videos = [...byId.values()].sort((a, b) => b.published.localeCompare(a.published));
 for (const v of [...videos].reverse()) v.character = classify(v); // oldest first so a new friend's picture comes from their first video
 const next = {
+  default: reg.default,
   characters: reg.characters.map(({ match, ...c }) => c),
   channel: {
     id: CHANNEL_ID,
