@@ -34,6 +34,14 @@
       "origin": "50% 42%"
     },
     {
+      "key": "horse",
+      "name": "Horse",
+      "emoji": "🐴",
+      "color": "#a3e635",
+      "face": "8EYSFyneqtk",
+      "origin": "50% 42%"
+    },
+    {
       "key": "general",
       "name": "General",
       "emoji": "📚",
@@ -48,6 +56,20 @@
     "url": "https://www.youtube.com/@AlfieForKids"
   },
   "videos": [
+    {
+      "id": "5eeKLN3n6gg",
+      "title": "Elsa is the bravest girl",
+      "published": "2026-12-04T11:36:06+00:00",
+      "description": "Elsa is the bravest girl.",
+      "character": "general"
+    },
+    {
+      "id": "8EYSFyneqtk",
+      "title": "Nelly had the fastest horse and song",
+      "published": "2026-12-04T09:10:23+00:00",
+      "description": "",
+      "character": "horse"
+    },
     {
       "id": "niBXMqfhQv0",
       "title": "The boy who doesn't take a bath",

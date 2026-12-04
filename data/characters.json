@@ -39,6 +39,15 @@
       "match": "\\b(?:mouse|mice)\\b"
     },
     {
+      "key": "horse",
+      "name": "Horse",
+      "emoji": "🐴",
+      "color": "#a3e635",
+      "face": "8EYSFyneqtk",
+      "origin": "50% 42%",
+      "match": "\\b(?:horse|pony)\\b"
+    },
+    {
       "key": "general",
       "name": "General",
       "emoji": "📚",
