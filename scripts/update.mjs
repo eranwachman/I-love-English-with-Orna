@@ -62,9 +62,28 @@ function classify(v) {
   return reg.default || "general";
 }
 
-const res = await fetch(FEED, { headers: { "User-Agent": "Mozilla/5.0" } });
-if (!res.ok) throw new Error(`Feed request failed: ${res.status}`);
-const xml = await res.text();
+// YouTube sometimes rejects requests from GitHub runner IPs (404/429/5xx), usually briefly.
+// Retry a few times; if the feed stays unavailable, skip this run instead of failing the
+// workflow, so the site still deploys and the next scheduled run tries again.
+async function fetchFeed(attempts = 4) {
+  let last = "";
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const res = await fetch(FEED, { headers: { "User-Agent": "Mozilla/5.0" } });
+      if (res.ok) return await res.text();
+      last = `status ${res.status}`;
+    } catch (err) {
+      last = String(err?.cause?.code || err?.message || err);
+    }
+    console.log(`Feed attempt ${i}/${attempts} failed (${last})`);
+    if (i < attempts) await new Promise((r) => setTimeout(r, 5000 * i));
+  }
+  console.log(`::warning::YouTube feed unavailable (${last}); keeping existing data.`);
+  return null;
+}
+
+const xml = await fetchFeed();
+if (xml === null) process.exit(0);
 
 const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
   id: pick(e, /<yt:videoId>([^<]+)/),
