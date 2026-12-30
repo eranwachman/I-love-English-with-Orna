@@ -42,6 +42,14 @@
       "origin": "50% 42%"
     },
     {
+      "key": "rabbit",
+      "name": "Rabbit",
+      "emoji": "🐰",
+      "color": "#fb7185",
+      "face": "aCm42BFScbc",
+      "origin": "50% 42%"
+    },
+    {
       "key": "general",
       "name": "General",
       "emoji": "📚",
@@ -57,6 +65,13 @@
   },
   "videos": [
     {
+      "id": "aCm42BFScbc",
+      "title": "Mr Rabbit and Mrs Rabbit",
+      "published": "2026-12-30T19:37:56+00:00",
+      "description": "Mr. Rabbit introduces Mrs. Rabbit",
+      "character": "rabbit"
+    },
+    {
       "id": "EZDjPjnvAyg",
       "title": "The Rain is Back",
       "published": "2026-12-27T16:48:40+00:00",
@@ -67,7 +82,7 @@
       "id": "l2aOTTyzvyg",
       "title": "Mr. Raccoon Makes Breakfast",
       "published": "2026-12-22T18:31:01+00:00",
-      "description": "",
+      "description": "Present simple simple practice",
       "character": "general"
     },
     {

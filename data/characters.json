@@ -48,6 +48,15 @@
       "match": "\\b(?:horse|pony)\\b"
     },
     {
+      "key": "rabbit",
+      "name": "Rabbit",
+      "emoji": "🐰",
+      "color": "#fb7185",
+      "face": "aCm42BFScbc",
+      "origin": "50% 42%",
+      "match": "\\b(?:rabbit|bunny)\\b"
+    },
+    {
       "key": "general",
       "name": "General",
       "emoji": "📚",
